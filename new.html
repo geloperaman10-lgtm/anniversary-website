@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2nd Anniversary — Gelo & Gilcy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --soft-pink: #fff3f5;
+      --accent: #d86b78;
+      --muted: #8f4a52;
+      --border: #ff99aa;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Dancing Script", cursive;
+      background-color: var(--soft-pink);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    h1, h2, h3 {
+      font-family: "Dancing Script", cursive;
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .section {
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin: 20px 0;
+      background-color: white;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .section h2 {
+      margin-bottom: 10px;
+    }
+
+    .dress-code img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    .dress-code-images {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    .dress-code-images img {
+      max-width: 45%; /* Adjust width for side-by-side display */
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .plan ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .plan ul li {
+      margin: 10px 0;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: var(--accent);
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .tabs a {
+      text-decoration: none;
+      color: white;
+      background-color: var(--accent);
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-size: 1.2rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .tabs a:hover {
+      background-color: var(--muted);
+    }
+
+    /* Hide sections by default */
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Music -->
+  <audio id="background-music" loop>
+    <source src="audio/your-song.mp3" type="audio/mpeg">
+  </audio>
+  <button onclick="playMusic()">Play Background Music</button>
+
+  <div class="container">
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <a href="#save-the-date" onclick="showSection('save-the-date')">Save the Date</a>
+      <a href="#message" onclick="showSection('message')">Message</a>
+      <a href="#plan" onclick="showSection('plan')">Plan</a>
+      <a href="#dress-code" onclick="showSection('dress-code')">Dress Code</a>
+    </div>
+
+    <!-- Save the Date Section -->
+    <div id="save-the-date" class="section active">
+      <h1>Save the Date!</h1>
+      <p><strong>4th Anniversary</strong></p>
+      <p><strong>November 4, 2025</strong> at 1:00 PM</p>
+      <p>One Serendra, McKinley Avenue, Market Market, Taguig, Metro Manila</p>
+    </div>
+
+    <!-- Message Section -->
+    <div id="message" class="section">
+      <h2>Happy Anniversary, Mahal ko!</h2>
+      <p>
+        I can't believe it's been two years since we started this journey together. 
+        Every moment with you is a gift, and I'm so grateful for all the laughter, 
+        the adventures, and the love we've shared. You make my world so much brighter, 
+        and I can't wait to see what the future holds for us. 
+        Happy anniversary! ❤️
+      </p>
+    </div>
+
+    <!-- What's the Plan Section -->
+    <div id="plan" class="section">
+      <h2>What's the Plan?</h2>
+      <ul>
+        <li><strong>Gift Giving:</strong> Home</li>
+        <li><strong>Lunch:</strong> Mamou, Serendra Piazza, BGC</li>
+        <li><strong>Photobooth:</strong> Hello Photo, BGC Central</li>
+        <li><strong>Cafe Shop:</strong> Ladurée Manila, One Bonifacio High Street</li>
+      </ul>
+    </div>
+
+    <!-- Dress Code Section -->
+    <div id="dress-code" class="section">
+      <h2>Dress Code</h2>
+      <p>Here’s the suggested attire for our special day:</p>
+      <div class="dress-code-images">
+        <img src="images/dress-code-woman.jpg" alt="Women's Dress Code">
+        <img src="images/dress-code-man.jpg" alt="Men's Dress Code">
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>With love, always ❤️</p>
+  </footer>
+
+  <script>
+    function showSection(id) {
+      // Hide all sections
+      document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      // Show the selected section
+      document.getElementById(id).classList.add('active');
+    }
+
+    function playMusic() {
+      const audio = document.getElementById('background-music');
+      audio.play().catch(error => {
+        console.log('Playback failed:', error);
+      });
+    }
+  </script>
+</body>
+</html>
